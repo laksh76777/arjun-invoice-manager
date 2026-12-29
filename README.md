@@ -74,6 +74,9 @@ All bundled names, invoices and email addresses are synthetic. This app records 
 - Week 5 payment status and verification: `docs/week-5-delivery.md`
 - Week 6 client portal and deployment: `docs/week-6-delivery.md`
 - Week 7 acceptance review and access-control evidence: `docs/week-7-acceptance-review.md`
+- Week 8 final handover: `docs/week-8-final-handover.md`
+- Week 8 live walkthrough outline: `docs/week-8-presentation.md`
+- Week 8 reflection: `docs/week-8-reflection.md`
 
 ## Live demo
 

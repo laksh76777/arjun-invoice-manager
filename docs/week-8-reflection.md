@@ -1,0 +1,11 @@
+# Week 8 — Engagement reflection
+
+This project started with a familiar operational problem: invoices were prepared in Word and payment status lived in a notebook. The useful part of the brief was its concrete set of acceptance criteria. Mapping those criteria to weeks helped keep the work focused: invoice CRUD first, then PDFs, payment status, the client portal, deployment, and finally an integrated review.
+
+The most important design decision was to keep payment recording separate from payment processing. The app stores payment amounts, dates, methods and notes, then derives the remaining balance and paid, unpaid or overdue state. That made partial payments possible without implying that the app collects money. The seed material also left questions about taxes and partial payments, so the app uses INR line items and makes no tax calculation.
+
+The main gap found in the Week 6 live review was small in code but central to the client's workflow: client invoice details did not show the PDF download action. The PDF route existed, but the client could not reach it from the page. Fixing the action, verifying it on Railway, and adding a regression test for own-account and cross-account access made the acceptance check more concrete. That was a reminder to test from the user's role and screen, not just from the route or implementation.
+
+The work improved through short feedback loops: implement a criterion, document how to run it, check the live behavior, and submit evidence. The Week 7 table made the evidence easier to review. The automated review also exposed gaps in how earlier submissions described the work, even when a feature was present. A clear link and a precise verification note matter as much as the code when someone else must assess it.
+
+With more time, I would add browser tests for the consultant's full invoice lifecycle, and review backup and restore behavior for persistent deployment storage. I would also ask the client to confirm tax and branding requirements before operational use. I learned to treat a deployment, a working user journey, and a handover as separate deliverables; each needs its own evidence. The best next step is a product-owner walkthrough using synthetic data, followed by the mentor's review and any final feedback.

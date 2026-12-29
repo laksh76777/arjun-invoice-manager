@@ -1,11 +1,11 @@
 # Arjun Invoice Manager
 
-Project workspace for the invoice and payment tracking app for Arjun Sharma, an independent management consultant.
+Project workspace for Arjun Sharma's independent consulting invoice and payment tracking app.
 
-## Week 1
+## Week 1 materials
 
-- [Project plan](docs/week-1-project-plan.md)
-- [Data pack inventory and review](docs/data-pack-review.md)
+- [Project plan and selected stack](docs/week-1-project-plan.md)
+- [Data pack inventory and findings](docs/data-pack-review.md)
 - [Client requirements](data/p60_requirements.md)
 - [Database schema and seed data](data/p60_schema_and_seed.sql)
 - [API specification](data/p60_api_spec.md)
@@ -13,8 +13,10 @@ Project workspace for the invoice and payment tracking app for Arjun Sharma, an 
 
 ## Project scope
 
-The app will support invoice creation and management, PDF downloads, payment status tracking, and a client portal for viewing and downloading invoices. The proposed implementation stack is Node.js, Express, and MySQL, pending confirmation that this stack fits the program's expectations.
+The app will support invoice create, edit, view, and delete; PDF downloads; paid, unpaid, and overdue tracking; and a client portal for viewing and downloading invoices.
+
+**Selected stack:** Node.js LTS, Express, EJS server-rendered pages, and MySQL. This follows the brief's “Stack: your choice” direction and the program prerequisites that accept Node.js. The detailed library and security choices are in the Week 1 plan.
 
 ## Current status
 
-Week 1 discovery and planning materials are in place. Implementation, authentication, PDF generation, deployment, and the client portal remain future work.
+Week 1 discovery and planning are complete. Application implementation, authentication, PDF generation, deployment, and the client portal are planned work. No live app or demo video is included in this Week 1 submission.

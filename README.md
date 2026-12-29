@@ -30,6 +30,17 @@ Run the included checks with:
 npm test
 ```
 
+## Deploy on Railway
+
+1. Create a Railway project from `laksh76777/arjun-invoice-manager` and deploy the `main` branch.
+2. Before the first start, set `DEMO_PASSWORD` to a new value and set `NODE_ENV=production`.
+3. Attach a persistent Railway volume to the app at `/data` and set `DB_PATH=/data/arjun.sqlite` so invoice and payment records survive redeploys.
+4. Keep Railway's supplied `PORT` and start the app with `npm start`.
+5. Generate a public domain in the service Networking settings.
+6. Open `/health` on that domain and confirm it returns `{"ok":true,"service":"arjun-invoice-manager"}`.
+
+The current Week 3 demo is live at https://arjun-invoice-manager-production.up.railway.app/. It still uses the temporary container filesystem; the persistent volume is a Week 6 deployment task.
+
 ## Current feature set
 
 - Consultant login, invoice dashboard and client list.

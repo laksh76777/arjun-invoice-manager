@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { openDatabase, verifyPassword } from './database.js';
-import { invoiceStatus, invoiceTotal, paymentTotal, invoiceBalance } from './lib/billing.js';
+import { invoiceStatus, invoiceTotal, paymentTotal, invoiceBalance, validPayment } from './lib/billing.js';
 import { renderInvoicePdf } from './lib/pdf.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -162,7 +162,7 @@ const server=http.createServer(async(req,res)=>{
       if(action==='edit'&&req.method==='GET'&&user.role==='consultant')return send(res,200,layout('Edit invoice',user,invoiceForm(`/invoices/${id}/update`,user,record)));
       if(action==='update'&&req.method==='POST'&&user.role==='consultant') {const body=await readBody(req);if(!verifyCsrf(user,body))return send(res,403,layout('Session expired',user,'<h1>Session expired</h1>'));try{saveInvoice(body,Number(id));return redirect(res,`/invoices/${id}?ok=Invoice%20updated`);}catch(e){return send(res,400,layout('Edit invoice',user,noticeHtml(e.message,'error')+invoiceForm(`/invoices/${id}/update`,user,record)));}}
       if(action==='delete'&&req.method==='POST'&&user.role==='consultant') {const body=await readBody(req);if(!verifyCsrf(user,body))return send(res,403,layout('Session expired',user,'<h1>Session expired</h1>'));db.prepare('DELETE FROM invoices WHERE id=?').run(Number(id));return redirect(res,'/invoices?status=');}
-      if(action==='payments'&&req.method==='POST'&&user.role==='consultant') {const body=await readBody(req);if(!verifyCsrf(user,body))return send(res,403,layout('Session expired',user,'<h1>Session expired</h1>'));const amount=Number(body.amount_inr),date=String(body.payment_date||'');if(!Number.isFinite(amount)||amount<=0||amount>record.balance+0.005||!/^\d{4}-\d{2}-\d{2}$/.test(date))return send(res,400,layout('Invoice payment',user,noticeHtml('Enter a valid payment amount no greater than the balance due.','error')+invoiceDetail(record,user)));db.prepare('INSERT INTO payments(invoice_id,amount_inr,payment_date,mode,note) VALUES(?,?,?,?,?)').run(Number(id),amount,date,String(body.mode||'Bank transfer').slice(0,60),String(body.note||'').slice(0,180));return redirect(res,`/invoices/${id}?ok=Payment%20recorded`);}
+      if(action==='payments'&&req.method==='POST'&&user.role==='consultant') {const body=await readBody(req);if(!verifyCsrf(user,body))return send(res,403,layout('Session expired',user,'<h1>Session expired</h1>'));const amount=Number(body.amount_inr),date=String(body.payment_date||'');if(!validPayment(amount,record.balance,date))return send(res,400,layout('Invoice payment',user,noticeHtml('Enter a valid payment amount no greater than the balance due.','error')+invoiceDetail(record,user)));db.prepare('INSERT INTO payments(invoice_id,amount_inr,payment_date,mode,note) VALUES(?,?,?,?,?)').run(Number(id),amount,date,String(body.mode||'Bank transfer').slice(0,60),String(body.note||'').slice(0,180));return redirect(res,`/invoices/${id}?ok=Payment%20recorded`);}
       return send(res,403,layout('Not available',user,'<h1>This action is not available.</h1>'));
     }
     return send(res,404,layout('Not found',userFor(req),'<h1>Page not found</h1><p><a href="/">Return to sign in</a></p>'));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { invoiceTotal, paymentTotal, invoiceBalance, invoiceStatus } from '../lib/billing.js';
+import { invoiceTotal, paymentTotal, invoiceBalance, invoiceStatus, validPayment } from '../lib/billing.js';
 import { renderInvoicePdf } from '../lib/pdf.js';
 import { openDatabase, verifyPassword } from '../database.js';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -20,6 +20,19 @@ test('status distinguishes paid, unpaid and overdue', () => {
   assert.equal(invoiceStatus({due_date:'2026-12-30'},items,[{amount_inr:100}],'2026-12-29'),'paid');
   assert.equal(invoiceStatus({due_date:'2026-12-30'},items,[],'2026-12-29'),'unpaid');
   assert.equal(invoiceStatus({due_date:'2026-12-28'},items,[{amount_inr:50}],'2026-12-29'),'overdue');
+  assert.equal(invoiceStatus({due_date:'2026-12-29'},items,[{amount_inr:25}],'2026-12-29'),'unpaid');
+  assert.equal(invoiceStatus({due_date:'2026-12-28'},items,[{amount_inr:100}],'2026-12-29'),'paid');
+  assert.equal(invoiceStatus({due_date:'2026-12-30'},[{quantity:1,rate_inr:0}],[],'2026-12-29'),'paid');
+});
+
+test('payment inputs accept partial and exact-balance amounts with real calendar dates', () => {
+  assert.equal(validPayment(25,100,'2026-12-29'),true);
+  assert.equal(validPayment(100,100,'2026-12-29'),true);
+  assert.equal(validPayment(0,100,'2026-12-29'),false);
+  assert.equal(validPayment(-1,100,'2026-12-29'),false);
+  assert.equal(validPayment(100.01,100,'2026-12-29'),false);
+  assert.equal(validPayment(25,100,'2026-02-30'),false);
+  assert.equal(validPayment(25,100,'not-a-date'),false);
 });
 
 test('database initializes the schema and seeded demo accounts', () => {

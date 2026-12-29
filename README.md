@@ -55,6 +55,7 @@ The current Week 3 demo is live at https://arjun-invoice-manager-production.up.r
 - Invoice create, view, edit and delete.
 - PDF download for an invoice.
 - Partial/full payment recording and paid, unpaid or overdue status.
+- Payment history with amount, date, method and note; validation prevents overpayments and impossible dates.
 - Client login and an account-scoped invoice portal.
 - Responsive layout, SQLite storage and sample data.
 
@@ -67,6 +68,7 @@ All bundled names, invoices and email addresses are synthetic. This app records 
 - Week 2 approach and risks: `docs/week-2-approach.md`
 - Week 3 CRUD: `docs/week-3-delivery.md`
 - Weeks 4–7 delivery and acceptance review are recorded in the `docs/` directory as those milestones are completed.
+- Week 5 payment status and verification: `docs/week-5-delivery.md`
 
 ## Live demo
 

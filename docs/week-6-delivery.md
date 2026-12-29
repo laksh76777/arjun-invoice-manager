@@ -6,7 +6,7 @@ Client accounts sign in at the same login page as the consultant. The client por
 
 The Node service is deployed on Railway and exposes `/health` for deployment checks. `railway.json` records the start command, health path and restart behavior. SQLite uses `DB_PATH`; on Railway it should point at `/data/arjun.sqlite` with a persistent volume mounted at `/data` so invoice and payment records remain available after redeploys.
 
-The shared UI now uses responsive dashboard, form and detail layouts, clear status colors, keyboard-visible focus rings and restrained hover/entry transitions. The motion rules respect `prefers-reduced-motion`. PDF downloads use a consistent invoice header, client and due-date panel, item columns, payment history, totals and page numbering; long invoices flow onto additional pages.
+The Week 6 UI pass is included in the deployed codebase: a public landing page, refreshed sign-in, and a responsive consultant dashboard with billed, outstanding and collected totals plus invoice-status and monthly-activity charts. Invoice, form and detail views share the updated layout, status colors and keyboard-visible focus styles. Motion rules respect `prefers-reduced-motion`; the versioned stylesheet URL avoids serving the previous cached CSS after deploy. PDF downloads use a consistent invoice header, client and due-date panel, item columns, payment history, totals and page numbering; long invoices flow onto additional pages.
 
 ## Acceptance check
 

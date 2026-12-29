@@ -21,7 +21,7 @@ npm start
 4. Open `http://localhost:3000` and sign in with one of the demo accounts below.
 5. Choose **Create invoice**, select a client, enter the issue and due dates, add the first line item, and save.
 6. Open the saved invoice to edit it, download its PDF, record a payment, or delete the demo invoice.
-7. Run `npm test` from the project root to check invoice math, status rules, account seeding and PDF output.
+7. Run `npm test` from the project root to check invoice math, status rules, account seeding, PDF output and client invoice access controls.
 
 Demo sign-ins (synthetic data only):
 
@@ -58,6 +58,7 @@ The current live demo is at https://arjun-invoice-manager-production.up.railway.
 - Partial/full payment recording and paid, unpaid or overdue status.
 - Payment history with amount, date, method and note; validation prevents overpayments and impossible dates.
 - Client login and an account-scoped invoice portal.
+- Client invoice PDF downloads with ownership checks for invoice details and PDF files.
 - Responsive layout, keyboard focus styles, subtle transitions and reduced-motion support.
 - SQLite storage and synthetic sample data.
 
@@ -72,6 +73,7 @@ All bundled names, invoices and email addresses are synthetic. This app records 
 - Weeks 4–7 delivery and acceptance review are recorded in the `docs/` directory as those milestones are completed.
 - Week 5 payment status and verification: `docs/week-5-delivery.md`
 - Week 6 client portal and deployment: `docs/week-6-delivery.md`
+- Week 7 acceptance review and access-control evidence: `docs/week-7-acceptance-review.md`
 
 ## Live demo
 

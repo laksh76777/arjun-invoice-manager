@@ -23,3 +23,11 @@ test('long invoice content wraps across multiple valid PDF pages',()=>{
   assert.ok(content.includes('Detailed advisory work item 30'));
 });
 
+test('empty invoices and long unbroken text still produce a valid PDF',()=>{
+  const pdf=renderInvoicePdf({...base,items:[{description:'x'.repeat(180),quantity:1,rate_inr:0}],total:0,balance:0});
+  const content=pdf.toString('ascii');
+  assert.match(content,/\/Count 1/);
+  assert.match(content,/Balance due: INR 0\.00/);
+  assert.match(content,/%%EOF/);
+});
+

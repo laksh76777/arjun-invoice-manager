@@ -10,11 +10,18 @@ The consultant can sign in and create, view, edit and delete invoices. Invoice f
 
 Requirements: Node.js 22.5 or newer. Node 24 LTS is recommended.
 
+1. Clone this repository and open a terminal in its root folder.
+2. On the first run, optionally set `DEMO_PASSWORD` to choose the synthetic demo account password.
+3. Start the app:
+
 ```powershell
 npm start
 ```
 
-Then open `http://localhost:3000`.
+4. Open `http://localhost:3000` and sign in with one of the demo accounts below.
+5. Choose **Create invoice**, select a client, enter the issue and due dates, add the first line item, and save.
+6. Open the saved invoice to edit it, download its PDF, record a payment, or delete the demo invoice.
+7. Run `npm test` from the project root to check invoice math, status rules, account seeding and PDF output.
 
 Demo sign-ins (synthetic data only):
 
@@ -32,12 +39,13 @@ npm test
 
 ## Deploy on Railway
 
-1. Create a Railway project from `laksh76777/arjun-invoice-manager` and deploy the `main` branch.
-2. Before the first start, set `DEMO_PASSWORD` to a new value and set `NODE_ENV=production`.
-3. Attach a persistent Railway volume to the app at `/data` and set `DB_PATH=/data/arjun.sqlite` so invoice and payment records survive redeploys.
-4. Keep Railway's supplied `PORT` and start the app with `npm start`.
-5. Generate a public domain in the service Networking settings.
+1. In Railway, create a project from `laksh76777/arjun-invoice-manager` and deploy the `main` branch.
+2. Before the first start, add `DEMO_PASSWORD` and `NODE_ENV=production` in the service Variables panel.
+3. Add a persistent volume mounted at `/data`; set `DB_PATH=/data/arjun.sqlite` so saved records survive redeploys.
+4. Keep Railway's supplied `PORT`; start the app with `npm start`.
+5. In Networking, generate a public domain.
 6. Open `/health` on that domain and confirm it returns `{"ok":true,"service":"arjun-invoice-manager"}`.
+7. Sign in with the seeded consultant account to verify the deployed invoice screen and PDF download.
 
 The current Week 3 demo is live at https://arjun-invoice-manager-production.up.railway.app/. It still uses the temporary container filesystem; the persistent volume is a Week 6 deployment task.
 

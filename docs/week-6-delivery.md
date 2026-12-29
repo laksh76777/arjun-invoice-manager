@@ -2,7 +2,7 @@
 
 ## What was built
 
-Client accounts sign in at the same login page as the consultant. The client portal lists only invoices assigned to the signed-in client's account, with current payment status, due date and balance. Opening an invoice shows its details and payment history, and the client can download its PDF. The client view has no edit, delete or payment-entry controls. Requests for another client's invoice return not found.
+Client accounts sign in at the same login page as the consultant. The client portal lists only invoices assigned to the signed-in client's account, with current payment status, due date and balance. Opening an invoice shows its details and payment history with a **Download PDF** action. The client view has no edit, delete or payment-entry controls. Requests for another client's invoice return not found.
 
 The Node service is deployed on Railway and exposes `/health` for deployment checks. `railway.json` records the start command, health path and restart behavior. SQLite uses `DB_PATH`; on Railway it should point at `/data/arjun.sqlite` with a persistent volume mounted at `/data` so invoice and payment records remain available after redeploys.
 
@@ -27,6 +27,8 @@ The shared UI now uses responsive dashboard, form and detail layouts, clear stat
 4. Check `/health` returns `{"ok":true,"service":"arjun-invoice-manager"}`.
 5. On Railway, confirm a volume is mounted at `/data` and `DB_PATH` is `/data/arjun.sqlite` before relying on persistence.
 6. Run `npm test` from the repository root for local checks.
+
+The client detail action links directly to `/invoices/:id/pdf`. The PDF route applies the same signed-in client ownership check as the invoice detail route and sends the file as a private, non-cacheable attachment.
 
 The app uses synthetic demo records. No real client information is included.
 

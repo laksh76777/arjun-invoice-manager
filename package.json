@@ -1,0 +1,10 @@
+{
+  "name": "arjun-invoice-manager",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Invoice and payment tracking for a solo consulting practice",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test" }
+}
+

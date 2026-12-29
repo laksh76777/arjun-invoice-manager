@@ -1,22 +1,51 @@
 # Arjun Invoice Manager
 
-Project workspace for Arjun Sharma's independent consulting invoice and payment tracking app.
+A web app for Arjun Sharma, a solo management consultant in Bangalore, to create invoices, save PDF copies, record payments and let clients download their own invoices.
 
-## Week 1 materials
+## Week 3 delivery
 
-- [Project plan and selected stack](docs/week-1-project-plan.md)
-- [Data pack inventory and findings](docs/data-pack-review.md)
-- [Client requirements](data/p60_requirements.md)
-- [Database schema and seed data](data/p60_schema_and_seed.sql)
-- [API specification](data/p60_api_spec.md)
-- [Data dictionary](data/p60_data_dictionary.md)
+The consultant can sign in and create, view, edit and delete invoices. Invoice forms support a client, invoice dates, notes and up to three item rows. Totals are calculated from the saved line items. The README provides a clean local run path and the repository includes synthetic seed records.
 
-## Project scope
+## Run locally
 
-The app will support invoice create, edit, view, and delete; PDF downloads; paid, unpaid, and overdue tracking; and a client portal for viewing and downloading invoices.
+Requirements: Node.js 22.5 or newer. Node 24 LTS is recommended.
 
-**Selected stack:** Node.js LTS, Express, EJS server-rendered pages, and MySQL. This follows the brief's “Stack: your choice” direction and the program prerequisites that accept Node.js. The detailed library and security choices are in the Week 1 plan.
+```powershell
+npm start
+```
 
-## Current status
+Then open `http://localhost:3000`.
 
-Week 1 discovery and planning are complete. Application implementation, authentication, PDF generation, deployment, and the client portal are planned work. No live app or demo video is included in this Week 1 submission.
+Demo sign-ins (synthetic data only):
+
+- Consultant: `consultant@arjun.demo`
+- Client: `northstar@example.test`
+- Password: `InvoiceDemo2026!`
+
+Set `DEMO_PASSWORD` before first launch to seed a different demo password. Set `DB_PATH` to choose where SQLite stores the database. The default is `data/arjun.sqlite`.
+
+Run the included checks with:
+
+```powershell
+npm test
+```
+
+## Current feature set
+
+- Consultant login, invoice dashboard and client list.
+- Invoice create, view, edit and delete.
+- PDF download for an invoice.
+- Partial/full payment recording and paid, unpaid or overdue status.
+- Client login and an account-scoped invoice portal.
+- Responsive layout, SQLite storage and sample data.
+
+## Data and scope
+
+All bundled names, invoices and email addresses are synthetic. This app records payments but does not process money, send email, calculate GST or provide tax advice. SQLite data is stored locally unless `DB_PATH` is set to a persistent location.
+
+## Weekly evidence
+
+- Week 2 approach and risks: `docs/week-2-approach.md`
+- Week 3 CRUD: `docs/week-3-delivery.md`
+- Weeks 4–7 delivery and acceptance review are recorded in the `docs/` directory as those milestones are completed.
+

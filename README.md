@@ -49,3 +49,10 @@ All bundled names, invoices and email addresses are synthetic. This app records 
 - Week 3 CRUD: `docs/week-3-delivery.md`
 - Weeks 4–7 delivery and acceptance review are recorded in the `docs/` directory as those milestones are completed.
 
+## Live demo
+
+- Live app: https://arjun-invoice-manager-production.up.railway.app/
+- Health check: https://arjun-invoice-manager-production.up.railway.app/health
+
+The Railway demo uses synthetic records. Its database is on the container filesystem at this stage and can reset on a redeploy; Week 6 will configure persistent storage for the final handover.
+

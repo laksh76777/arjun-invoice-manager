@@ -18,3 +18,11 @@ Follow the root README. Run `npm test`. Sign in as the consultant, create an inv
 Repository: https://github.com/laksh76777/arjun-invoice-manager
 The review table in `week-7-acceptance-review.md` maps CRUD criteria to the implementation and checks.
 
+## Live evidence
+
+- Live demo: https://arjun-invoice-manager-production.up.railway.app/
+- Health: https://arjun-invoice-manager-production.up.railway.app/health returned `{"ok":true,"service":"arjun-invoice-manager"}`.
+- Live consultant sign-in and invoice creation were checked. Local HTTP checks verified create, view, edit, delete and client ownership protection.
+- Automated checks: 4 passed.
+- The demo currently stores SQLite inside the container and may reset during a redeploy. Durable deployment storage is scheduled in Week 6.
+

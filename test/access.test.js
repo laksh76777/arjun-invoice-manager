@@ -14,7 +14,7 @@ async function freePort() {
   return port;
 }
 
-test('client sessions can download their own invoice PDF but cannot access another client', async t => {
+test('client sessions can download only their own invoice PDFs and cannot manage invoices', async t => {
   const dir = mkdtempSync(path.join(tmpdir(), 'arjun-access-'));
   const port = await freePort();
   const origin = `http://127.0.0.1:${port}`;
@@ -52,10 +52,18 @@ test('client sessions can download their own invoice PDF but cannot access anoth
 
   const ownPage = await fetch(`${origin}/invoices/7`, { headers: { cookie } });
   assert.equal(ownPage.status, 200);
-  assert.match(await ownPage.text(), /Download PDF/);
+  const ownHtml = await ownPage.text();
+  assert.match(ownHtml, /Download PDF/);
+  assert.doesNotMatch(ownHtml, /Edit invoice|Delete invoice|Record a payment/);
   const ownPdf = await fetch(`${origin}/invoices/7/pdf`, { headers: { cookie } });
   assert.equal(ownPdf.status, 200);
   assert.match(ownPdf.headers.get('content-type') || '', /application\/pdf/);
+
+  const signedOutPdf = await fetch(`${origin}/invoices/7/pdf`, { redirect: 'manual' });
+  assert.equal(signedOutPdf.status, 303);
+  assert.equal(signedOutPdf.headers.get('location'), '/login');
+  assert.equal((await fetch(`${origin}/invoices/7/edit`, { headers: { cookie } })).status, 403);
+  assert.equal((await fetch(`${origin}/invoices/7/payments`, { method: 'POST', headers: { cookie } })).status, 403);
 
   for (const url of ['/invoices/8', '/invoices/8/pdf']) {
     const response = await fetch(`${origin}${url}`, { headers: { cookie } });

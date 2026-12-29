@@ -39,15 +39,15 @@ npm test
 
 ## Deploy on Railway
 
-1. In Railway, create a project from `laksh76777/arjun-invoice-manager` and deploy the `main` branch.
-2. Before the first start, add `DEMO_PASSWORD` and `NODE_ENV=production` in the service Variables panel.
-3. Add a persistent volume mounted at `/data`; set `DB_PATH=/data/arjun.sqlite` so saved records survive redeploys.
-4. Keep Railway's supplied `PORT`; start the app with `npm start`.
+1. In Railway, create a project from `laksh76777/arjun-invoice-manager` and deploy the `main` branch. `railway.json` sets `npm start` and `/health` as the deployment health check.
+2. Before first launch, add `DEMO_PASSWORD` and `NODE_ENV=production` in the service Variables panel.
+3. Add a persistent volume mounted at `/data`; set `DB_PATH=/data/arjun.sqlite` so invoices and payment history survive redeploys.
+4. Keep Railway's supplied `PORT`.
 5. In Networking, generate a public domain.
 6. Open `/health` on that domain and confirm it returns `{"ok":true,"service":"arjun-invoice-manager"}`.
-7. Sign in with the seeded consultant account to verify the deployed invoice screen and PDF download.
+7. Sign in with the seeded consultant and client accounts to verify invoice management, client scoping, and PDF download.
 
-The current Week 3 demo is live at https://arjun-invoice-manager-production.up.railway.app/. It still uses the temporary container filesystem; the persistent volume is a Week 6 deployment task.
+The current live demo is at https://arjun-invoice-manager-production.up.railway.app/.
 
 ## Current feature set
 
@@ -69,11 +69,12 @@ All bundled names, invoices and email addresses are synthetic. This app records 
 - Week 3 CRUD: `docs/week-3-delivery.md`
 - Weeks 4–7 delivery and acceptance review are recorded in the `docs/` directory as those milestones are completed.
 - Week 5 payment status and verification: `docs/week-5-delivery.md`
+- Week 6 client portal and deployment: `docs/week-6-delivery.md`
 
 ## Live demo
 
 - Live app: https://arjun-invoice-manager-production.up.railway.app/
 - Health check: https://arjun-invoice-manager-production.up.railway.app/health
 
-The Railway demo uses synthetic records. Its database is on the container filesystem at this stage and can reset on a redeploy; Week 6 will configure persistent storage for the final handover.
+The Railway demo uses synthetic records. Set `DB_PATH=/data/arjun.sqlite` and mount a persistent volume at `/data` in the Railway service before relying on saved records across redeploys.
 

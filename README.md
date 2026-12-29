@@ -54,10 +54,12 @@ The current live demo is at https://arjun-invoice-manager-production.up.railway.
 - Consultant login, invoice dashboard and client list.
 - Invoice create, view, edit and delete.
 - PDF download for an invoice.
+- Formatted PDF copies with client and date details, itemized totals, payment history and page numbering.
 - Partial/full payment recording and paid, unpaid or overdue status.
 - Payment history with amount, date, method and note; validation prevents overpayments and impossible dates.
 - Client login and an account-scoped invoice portal.
-- Responsive layout, SQLite storage and sample data.
+- Responsive layout, keyboard focus styles, subtle transitions and reduced-motion support.
+- SQLite storage and synthetic sample data.
 
 ## Data and scope
 

@@ -27,7 +27,18 @@ test('empty invoices and long unbroken text still produce a valid PDF',()=>{
   const pdf=renderInvoicePdf({...base,items:[{description:'x'.repeat(180),quantity:1,rate_inr:0}],total:0,balance:0});
   const content=pdf.toString('ascii');
   assert.match(content,/\/Count 1/);
-  assert.match(content,/Balance due: INR 0\.00/);
+  assert.match(content,/BALANCE DUE/);
+  assert.match(content,/INR 0\.00/);
   assert.match(content,/%%EOF/);
+});
+
+test('formatted PDF includes invoice sections, payment history and page numbers',()=>{
+  const pdf=renderInvoicePdf({...base,items:[{description:'Operations advisory',quantity:2,rate_inr:1250}],payments:[{payment_date:'2026-12-10',amount_inr:500,mode:'Bank transfer',note:'First installment'}],status:'unpaid',total:2500,balance:2000});
+  const content=pdf.toString('ascii');
+  assert.match(content,/\/BaseFont \/Helvetica-Bold/);
+  assert.match(content,/BILL TO/);
+  assert.match(content,/PAYMENT HISTORY/);
+  assert.match(content,/First installment/);
+  assert.match(content,/Page 1 of 1/);
 });
 

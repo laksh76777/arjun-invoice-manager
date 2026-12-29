@@ -1,88 +1,64 @@
 # Arjun Invoice Manager
 
-A web app for Arjun Sharma, a solo management consultant in Bangalore, to create invoices, save PDF copies, record payments and let clients download their own invoices.
+Invoice and payment tracking for a solo consulting practice. The consultant can manage invoices and payment records; each client can view and download only invoices belonging to their account.
 
-## Week 3 delivery
+**Live demo:** [arjun-invoice-manager-production.up.railway.app](https://arjun-invoice-manager-production.up.railway.app/) · **Health:** [/health](https://arjun-invoice-manager-production.up.railway.app/health) · **Final handover:** [Week 8](docs/week-8-final-handover.md)
 
-The consultant can sign in and create, view, edit and delete invoices. Invoice forms support a client, invoice dates, notes and up to three item rows. Totals are calculated from the saved line items. The README provides a clean local run path and the repository includes synthetic seed records.
+## Features
+
+- Consultant sign-in, dashboard, client list, and invoice status totals.
+- Create, view, edit, and delete invoices with itemized INR totals.
+- Record partial or full payments with date, method, and note; calculate outstanding balance and paid, unpaid, or overdue status.
+- Generate formatted invoice PDFs with client details, line items, payment history, and page numbering.
+- Client portal with account-scoped invoice list, detail, and PDF download. A client cannot open another client's invoice or PDF.
+- Responsive landing, sign-in, dashboard, and client pages; keyboard focus styles and reduced-motion support.
+- SQLite persistence with configurable database path and synthetic demo records.
 
 ## Run locally
 
-Requirements: Node.js 22.5 or newer. Node 24 LTS is recommended.
-
-1. Clone this repository and open a terminal in its root folder.
-2. On the first run, optionally set `DEMO_PASSWORD` to choose the synthetic demo account password.
-3. Start the app:
+Requirements: Node.js 22.5 or newer (Node 24 LTS recommended).
 
 ```powershell
 npm start
 ```
 
-4. Open `http://localhost:3000` and sign in with one of the demo accounts below.
-5. Choose **Create invoice**, select a client, enter the issue and due dates, add the first line item, and save.
-6. Open the saved invoice to edit it, download its PDF, record a payment, or delete the demo invoice.
-7. Run `npm test` from the project root to check invoice math, status rules, account seeding, PDF output and client invoice access controls.
+Open `http://localhost:3000` and sign in with one of these synthetic accounts:
 
-Demo sign-ins (synthetic data only):
+| Role | Email | Password |
+| --- | --- | --- |
+| Consultant | `consultant@arjun.demo` | `InvoiceDemo2026!` |
+| Client | `northstar@example.test` | `InvoiceDemo2026!` |
 
-- Consultant: `consultant@arjun.demo`
-- Client: `northstar@example.test`
-- Password: `InvoiceDemo2026!`
+Set `DEMO_PASSWORD` before the first launch to seed a different password. Set `DB_PATH` to choose the SQLite file; the default is `data/arjun.sqlite`.
 
-Set `DEMO_PASSWORD` before first launch to seed a different demo password. Set `DB_PATH` to choose where SQLite stores the database. The default is `data/arjun.sqlite`.
+## Verification
 
-Run the included checks with:
+Run the automated checks from the project root:
 
 ```powershell
 npm test
 ```
 
+The suite checks billing totals and status rules, payment validation, seeded demo accounts, PDF formatting, and client access control. In particular, it verifies that the client can download its own invoice PDF, gets a not-found response for another client's invoice and PDF, and cannot use consultant-only edit, delete, or payment actions. The criterion-to-evidence summary is in [Week 7 acceptance review](docs/week-7-acceptance-review.md).
+
 ## Deploy on Railway
 
-1. In Railway, create a project from `laksh76777/arjun-invoice-manager` and deploy the `main` branch. `railway.json` sets `npm start` and `/health` as the deployment health check.
-2. Before first launch, add `DEMO_PASSWORD` and `NODE_ENV=production` in the service Variables panel.
-3. Add a persistent volume mounted at `/data`; set `DB_PATH=/data/arjun.sqlite` so invoices and payment history survive redeploys.
-4. Keep Railway's supplied `PORT`.
-5. In Networking, generate a public domain.
-6. Open `/health` on that domain and confirm it returns `{"ok":true,"service":"arjun-invoice-manager"}`.
-7. Sign in with the seeded consultant and client accounts to verify invoice management, client scoping, and PDF download.
+1. Deploy the `main` branch of this repository with `npm start` (configured in `railway.json`).
+2. Set `NODE_ENV=production` and `DEMO_PASSWORD` in service variables.
+3. Mount a persistent volume at `/data` and set `DB_PATH=/data/arjun.sqlite` if records should survive service redeploys.
+4. Keep Railway's supplied `PORT`, generate a public domain, then check `/health`.
+5. Sign in with both demo roles and check invoice ownership and PDF download in the live app.
 
-The current live demo is at https://arjun-invoice-manager-production.up.railway.app/.
+The health response confirms the service is responding; it does not verify that a persistent volume is configured. Confirm the volume and database path in Railway before relying on saved records across redeploys.
 
-## Current feature set
+## Scope and data
 
-- Consultant login, invoice dashboard and client list.
-- Invoice create, view, edit and delete.
-- PDF download for an invoice.
-- Formatted PDF copies with client and date details, itemized totals, payment history and page numbering.
-- Partial/full payment recording and paid, unpaid or overdue status.
-- Payment history with amount, date, method and note; validation prevents overpayments and impossible dates.
-- Client login and an account-scoped invoice portal.
-- Client invoice PDF downloads with ownership checks for invoice details and PDF files.
-- Responsive public landing page, sign-in screen and consultant dashboard with invoice totals and status charts.
-- Responsive layout, keyboard focus styles, subtle transitions and reduced-motion support.
-- SQLite storage and synthetic sample data.
+All bundled names, email addresses, and invoices are synthetic. Payments are recorded manually; the app does not collect money, send email, calculate GST, or provide tax advice. Before real use, replace demo credentials and configure appropriate storage and account provisioning.
 
-## Data and scope
+## Project evidence
 
-All bundled names, invoices and email addresses are synthetic. This app records payments but does not process money, send email, calculate GST or provide tax advice. SQLite data is stored locally unless `DB_PATH` is set to a persistent location.
-
-## Weekly evidence
-
-- Week 2 approach and risks: `docs/week-2-approach.md`
-- Week 3 CRUD: `docs/week-3-delivery.md`
-- Weeks 4–7 delivery and acceptance review are recorded in the `docs/` directory as those milestones are completed.
-- Week 5 payment status and verification: `docs/week-5-delivery.md`
-- Week 6 client portal and deployment: `docs/week-6-delivery.md`
-- Week 7 acceptance review and access-control evidence: `docs/week-7-acceptance-review.md`
-- Week 8 final handover: `docs/week-8-final-handover.md`
-- Week 8 live walkthrough outline: `docs/week-8-presentation.md`
-- Week 8 reflection: `docs/week-8-reflection.md`
-
-## Live demo
-
-- Live app: https://arjun-invoice-manager-production.up.railway.app/
-- Health check: https://arjun-invoice-manager-production.up.railway.app/health
-
-The Railway demo uses synthetic records. Set `DB_PATH=/data/arjun.sqlite` and mount a persistent volume at `/data` in the Railway service before relying on saved records across redeploys.
+- Weeks 1–5: planning, approach, CRUD, PDF and payment delivery in [`docs/`](docs/).
+- Week 6: responsive redesign, client PDF path, and deployment notes in [delivery review](docs/week-6-delivery.md).
+- Week 7: access acceptance criteria and automated regression evidence in [acceptance review](docs/week-7-acceptance-review.md).
+- Week 8: [final handover](docs/week-8-final-handover.md), [presentation](docs/week-8-presentation.html), [presentation notes](docs/week-8-presentation.md), and [one-page reflection](docs/week-8-reflection.md).
 

@@ -11,6 +11,8 @@ Arjun Invoice Manager is a small invoice and payment tracking app for a solo con
 - Source and run guide: https://github.com/laksh76777/arjun-invoice-manager
 - Week 7 acceptance review: `docs/week-7-acceptance-review.md`
 - Week 6 client portal and deployment: `docs/week-6-delivery.md`
+- Final walkthrough presentation: `docs/week-8-presentation.html` (open in a browser; use arrow keys or the buttons)
+- One-page reflection: `docs/week-8-reflection.md`
 
 ## How to run it
 
@@ -27,6 +29,8 @@ For Railway, deploy `main`, keep Railway's `PORT`, set `NODE_ENV=production`, an
 5. Open the repository and show `server.js`, `lib/billing.js`, `lib/pdf.js`, and the Week 3–7 evidence docs.
 6. Open `/health` and show the active Railway deployment.
 
+The accompanying HTML presentation is a self-contained six-slide deck and can be printed from a browser. The live walkthrough task is still to be performed with the product owner; this document and deck are prepared materials, not evidence that a meeting took place.
+
 ## Assumptions and limits
 
 - Currency is INR, with totals from line items and no tax calculation.
@@ -39,3 +43,7 @@ For Railway, deploy `main`, keep Railway's `PORT`, set `NODE_ENV=production`, an
 ## With more time
 
 Add automated browser coverage for the consultant's complete create/edit/delete journey, a richer API and deployment guide, production account provisioning, and a review of backup and restore procedures for the Railway volume. Keep the client ownership regression test in the release checks.
+
+## Final package contents
+
+The repository package includes the application source, automated tests, Weeks 1–8 evidence, this handover, the standalone presentation, and the reflection. Check the root README for setup and live links. No production customer records are included.
